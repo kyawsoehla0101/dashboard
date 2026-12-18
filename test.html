@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard · Test Playground</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { sans: ['Inter', 'ui-sans-serif', 'system-ui', 'sans-serif'] },
+          colors: {
+            brand: {
+              50: '#eef2ff', 100: '#e0e7ff', 200: '#c7d2fe', 300: '#a5b4fc',
+              400: '#818cf8', 500: '#6366f1', 600: '#4f46e5', 700: '#4338ca',
+              800: '#3730a3', 900: '#312e81'
+            }
+          },
+          boxShadow: {
+            card: '0 1px 2px 0 rgba(16,24,40,.04), 0 1px 3px 0 rgba(16,24,40,.06)',
+            pop: '0 12px 34px -8px rgba(16,24,40,.18)'
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    ::-webkit-scrollbar { width: 8px; height: 8px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    .fade-in { animation: fade .45s ease both; }
+    @keyframes fade { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+  </style>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased">
+  <div class="min-h-screen lg:flex">
+
+    <!-- ===== Sidebar ===== -->
+    <aside id="sidebar"
+      class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full transform border-r border-slate-200 bg-white transition-transform duration-300 lg:static lg:translate-x-0">
+      <div class="flex h-full flex-col">
+        <div class="flex h-16 items-center gap-3 border-b border-slate-100 px-6">
+          <div class="grid h-9 w-9 place-items-center rounded-xl bg-gradient-to-br from-brand-500 to-brand-700 text-white shadow-lg shadow-brand-500/30">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+          </div>
+          <span class="text-lg font-bold tracking-tight text-slate-900">Nimbus</span>
+          <button onclick="toggleSidebar()" class="ml-auto rounded-lg p-1.5 text-slate-400 hover:bg-slate-100 lg:hidden" aria-label="Close menu">
+            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M18 6 6 18M6 6l12 12"/></svg>
+          </button>
+        </div>
+
+        <nav class="flex-1 space-y-1 overflow-y-auto px-4 py-5">
+          <p class="px-3 pb-2 text-xs font-semibold uppercase tracking-wider text-slate-400">Menu</p>
+          <a href="index.html" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9"/><rect x="14" y="3" width="7" height="5"/><rect x="14" y="12" width="7" height="9"/><rect x="3" y="16" width="7" height="5"/></svg>
+            Dashboard
+          </a>
+          <a href="test.html" class="group flex items-center gap-3 rounded-xl bg-brand-50 px-3 py-2.5 text-sm font-semibold text-brand-700">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a1 1 0 0 0 0 1.4l1.6 1.6a1 1 0 0 0 1.4 0l3.77-3.77a6 6 0 0 1-7.94 7.94l-6.91 6.91a2.12 2.12 0 0 1-3-3l6.91-6.91a6 6 0 0 1 7.94-7.94l-3.76 3.76Z"/></svg>
+            Test Playground
+          </a>
+          <a href="#" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 3v18h18"/><rect x="7" y="10" width="3" height="8"/><rect x="12" y="6" width="3" height="12"/><rect x="17" y="13" width="3" height="5"/></svg>
+            Analytics
+          </a>
+          <a href="#" class="group flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-slate-600 hover:bg-slate-50 hover:text-slate-900">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+            Settings
+          </a>
+        </nav>
+
+        <div class="m-4 rounded-2xl bg-gradient-to-br from-brand-600 to-brand-800 p-5 text-white shadow-pop">
+          <div class="mb-2 grid h-10 w-10 place-items-center rounded-xl bg-white/20">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 3-1.9 5.8a2 2 0 0 1-1.3 1.3L3 12l5.8 1.9a2 2 0 0 1 1.3 1.3L12 21l1.9-5.8a2 2 0 0 1 1.3-1.3L21 12l-5.8-1.9a2 2 0 0 1-1.3-1.3Z"/></svg>
+          </div>
+          <p class="text-sm font-bold">Upgrade to Pro</p>
+          <p class="mt-1 text-xs text-brand-100">Unlock advanced analytics and unlimited seats.</p>
+          <button class="mt-3 w-full rounded-lg bg-white py-2 text-xs font-semibold text-brand-700 transition hover:bg-brand-50 active:scale-[.98]">Upgrade now</button>
+        </div>
+      </div>
+    </aside>
+
+    <div id="overlay" onclick="toggleSidebar()" class="fixed inset-0 z-40 hidden bg-slate-900/40 backdrop-blur-sm lg:hidden"></div>
+
+    <!-- ===== Main ===== -->
+    <div class="flex min-w-0 flex-1 flex-col">
+
+      <header class="sticky top-0 z-30 border-b border-slate-200 bg-white/80 backdrop-blur-md">
+        <div class="flex h-16 items-center gap-3 px-4 sm:px-6 lg:px-8">
+          <button onclick="toggleSidebar()" class="rounded-lg p-2 text-slate-500 hover:bg-slate-100 lg:hidden" aria-label="Open menu">
+            <svg class="h-5 w-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18M3 6h18M3 18h18"/></svg>
+          </button>
+          <div class="hidden sm:block">
+            <h1 class="text-base font-semibold text-slate-900">Test Playground</h1>
+            <p class="text-xs text-slate-500">Try out components and interactions.</p>
+          </div>
+          <div class="ml-auto flex items-center gap-1">
+            <button onclick="toast('Hello from the test page!')" class="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-medium text-slate-600 shadow-card hover:bg-slate-50">
+              Say hi
+            </button>
+            <img src="https://coresg-normal.trae.ai/api/ide/v1/text_to_image?prompt=professional%20headshot%20portrait%20of%20a%20friendly%20young%20person%20in%20business%20casual%20attire%2C%20soft%20studio%20lighting%2C%20neutral%20background%2C%20high%20detail&image_size=square"
+              alt="Avatar" class="ml-2 h-8 w-8 rounded-full object-cover ring-2 ring-white" />
+          </div>
+        </div>
+      </header>
+
+      <main class="flex-1 space-y-6 p-4 sm:p-6 lg:p-8">
+
+        <div class="fade-in">
+          <h2 class="text-xl font-bold tracking-tight text-slate-900 sm:text-2xl">Component Playground</h2>
+          <p class="mt-1 text-sm text-slate-500">A sandbox for testing UI states and behaviors.</p>
+        </div>
+
+        <!-- Interactive cards -->
+        <section class="grid grid-cols-1 gap-6 lg:grid-cols-2">
+
+          <!-- Counter -->
+          <div class="fade-in rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+            <h3 class="font-semibold text-slate-900">Counter</h3>
+            <p class="text-sm text-slate-500">Click the buttons to update the value.</p>
+            <div class="mt-5 flex items-center gap-4">
+              <button onclick="changeCount(-1)" class="h-10 w-10 rounded-xl border border-slate-200 text-lg font-semibold text-slate-600 hover:bg-slate-50 active:scale-95">−</button>
+              <span id="counter" class="min-w-16 text-center text-3xl font-bold tabular-nums text-slate-900">0</span>
+              <button onclick="changeCount(1)" class="h-10 w-10 rounded-xl border border-slate-200 text-lg font-semibold text-slate-600 hover:bg-slate-50 active:scale-95">+</button>
+              <button onclick="resetCount()" class="ml-auto rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-700 active:scale-95">Reset</button>
+            </div>
+          </div>
+
+          <!-- Form -->
+          <div class="fade-in rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+            <h3 class="font-semibold text-slate-900">Form Inputs</h3>
+            <p class="text-sm text-slate-500">Validate field states.</p>
+            <form class="mt-5 space-y-4" onsubmit="event.preventDefault(); toast('Form submitted: ' + this.fullname.value);">
+              <div>
+                <label class="mb-1.5 block text-sm font-medium text-slate-700">Full name</label>
+                <input name="fullname" type="text" placeholder="Jane Doe" required
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100" />
+              </div>
+              <div>
+                <label class="mb-1.5 block text-sm font-medium text-slate-700">Email</label>
+                <input name="email" type="email" placeholder="jane@example.com" required
+                  class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100" />
+              </div>
+              <div class="flex items-center gap-3">
+                <label class="flex items-center gap-2 text-sm text-slate-600">
+                  <input type="checkbox" class="h-4 w-4 rounded border-slate-300 text-brand-600 focus:ring-brand-500" checked />
+                  Subscribe to updates
+                </label>
+                <button type="submit" class="ml-auto rounded-xl bg-brand-600 px-4 py-2 text-sm font-semibold text-white shadow-lg shadow-brand-500/30 hover:bg-brand-700 active:scale-95">
+                  Submit
+                </button>
+              </div>
+            </form>
+          </div>
+        </section>
+
+        <!-- Toggles & select -->
+        <section class="grid grid-cols-1 gap-6 lg:grid-cols-3">
+          <div class="fade-in rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+            <h3 class="font-semibold text-slate-900">Toggle Switch</h3>
+            <p class="text-sm text-slate-500">Test on/off states.</p>
+            <div class="mt-5 space-y-4">
+              <label class="flex items-center justify-between">
+                <span class="text-sm text-slate-700">Email notifications</span>
+                <input type="checkbox" class="peer sr-only" checked onchange="toast('Email notifications ' + (this.checked ? 'on' : 'off'))" />
+                <span class="relative h-6 w-11 rounded-full bg-slate-200 transition peer-checked:bg-brand-600 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"></span>
+              </label>
+              <label class="flex items-center justify-between">
+                <span class="text-sm text-slate-700">Dark mode</span>
+                <input type="checkbox" class="peer sr-only" onchange="toast('Dark mode ' + (this.checked ? 'on' : 'off'))" />
+                <span class="relative h-6 w-11 rounded-full bg-slate-200 transition peer-checked:bg-brand-600 after:absolute after:left-0.5 after:top-0.5 after:h-5 after:w-5 after:rounded-full after:bg-white after:shadow after:transition peer-checked:after:translate-x-5"></span>
+              </label>
+            </div>
+          </div>
+
+          <div class="fade-in rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+            <h3 class="font-semibold text-slate-900">Select</h3>
+            <p class="text-sm text-slate-500">Choose an option.</p>
+            <div class="mt-5">
+              <label class="mb-1.5 block text-sm font-medium text-slate-700">Plan</label>
+              <select onchange="toast('Selected: ' + this.value)"
+                class="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100">
+                <option>Starter</option>
+                <option selected>Pro</option>
+                <option>Enterprise</option>
+              </select>
+              <textarea rows="2" placeholder="Notes…" class="mt-3 w-full resize-none rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-sm outline-none transition focus:border-brand-400 focus:bg-white focus:ring-4 focus:ring-brand-100"></textarea>
+            </div>
+          </div>
+
+          <!-- Badges / alerts -->
+          <div class="fade-in rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+            <h3 class="font-semibold text-slate-900">Badges & Alerts</h3>
+            <p class="text-sm text-slate-500">Status indicators.</p>
+            <div class="mt-5 flex flex-wrap gap-2">
+              <span class="inline-flex rounded-full bg-emerald-50 px-2.5 py-1 text-xs font-semibold text-emerald-700">Success</span>
+              <span class="inline-flex rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700">Warning</span>
+              <span class="inline-flex rounded-full bg-rose-50 px-2.5 py-1 text-xs font-semibold text-rose-700">Error</span>
+              <span class="inline-flex rounded-full bg-brand-50 px-2.5 py-1 text-xs font-semibold text-brand-700">Info</span>
+            </div>
+            <div class="mt-4 rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-3 text-sm text-emerald-800">
+              All systems operational.
+            </div>
+            <div class="mt-2 rounded-xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm text-amber-800">
+              Scheduled maintenance at 02:00 UTC.
+            </div>
+          </div>
+        </section>
+
+        <!-- Log console -->
+        <section class="fade-in overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card">
+          <div class="flex items-center justify-between border-b border-slate-100 p-5">
+            <div>
+              <h3 class="font-semibold text-slate-900">Event Log</h3>
+              <p class="text-sm text-slate-500">Interactions from this page appear here.</p>
+            </div>
+            <button onclick="clearLog()" class="rounded-xl border border-slate-200 px-3 py-1.5 text-sm font-medium text-slate-600 hover:bg-slate-50">Clear</button>
+          </div>
+          <div id="log" class="max-h-64 overflow-y-auto bg-slate-900 p-4 font-mono text-xs leading-relaxed text-slate-300">
+            <p class="text-slate-500">// Log ready…</p>
+          </div>
+        </section>
+      </main>
+
+      <footer class="border-t border-slate-200 px-4 py-5 text-center text-xs text-slate-400 sm:px-6 lg:px-8">
+        © 2026 Nimbus Analytics · Test Playground
+      </footer>
+    </div>
+  </div>
+
+  <!-- Toast container -->
+  <div id="toasts" class="pointer-events-none fixed bottom-5 right-5 z-[60] flex w-80 max-w-[calc(100vw-2.5rem)] flex-col gap-2"></div>
+
+  <script>
+    function toggleSidebar() {
+      document.getElementById('sidebar').classList.toggle('-translate-x-full');
+      document.getElementById('overlay').classList.toggle('hidden');
+    }
+
+    // ---- Counter ----
+    let count = 0;
+    function changeCount(d) {
+      count += d;
+      document.getElementById('counter').textContent = count;
+      log('counter changed → ' + count);
+    }
+    function resetCount() {
+      count = 0;
+      document.getElementById('counter').textContent = '0';
+      log('counter reset');
+    }
+
+    // ---- Event log ----
+    function log(msg) {
+      const el = document.getElementById('log');
+      const time = new Date().toLocaleTimeString();
+      el.insertAdjacentHTML('beforeend', `<p><span class="text-slate-500">[${time}]</span> ${msg}</p>`);
+      el.scrollTop = el.scrollHeight;
+    }
+    function clearLog() {
+      document.getElementById('log').innerHTML = '<p class="text-slate-500">// Log cleared</p>';
+      toast('Log cleared');
+    }
+
+    // ---- Toast ----
+    function toast(msg) {
+      const wrap = document.getElementById('toasts');
+      const t = document.createElement('div');
+      t.className = 'pointer-events-auto translate-y-2 rounded-xl bg-slate-900 px-4 py-3 text-sm font-medium text-white shadow-pop opacity-0 transition-all duration-300';
+      t.textContent = msg;
+      wrap.appendChild(t);
+      requestAnimationFrame(() => t.classList.remove('translate-y-2', 'opacity-0'));
+      setTimeout(() => {
+        t.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => t.remove(), 300);
+      }, 2600);
+      log('toast: ' + msg);
+    }
+  </script>
+</body>
+</html>
